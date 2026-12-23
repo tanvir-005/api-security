@@ -90,6 +90,10 @@ export const login = async (req: Request, res: Response) => {
       });
     }
 
+    // Create session
+    req.session.userId = user.id;
+    req.session.role = user.role;
+
     return res.status(200).json({
       message: "Login successful",
       user: {
@@ -107,3 +111,4 @@ export const login = async (req: Request, res: Response) => {
     });
   }
 };
+

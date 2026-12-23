@@ -1,46 +1,49 @@
 import express from "express";
 import cors from "cors";
-import db from "./database/db.js";
+import session from "express-session";
 import authRoutes from "./routes/auth.routes.js";
-
+import db from "./database/db.js";
+import { requireAuth } from "./middleware/auth.middleware.js";
 
 const app = express();
 const PORT = 3000;
 
-// Middleware
 app.use(cors());
 app.use(express.json());
 
-// Test route
+// Session configuration
+app.use(
+  session({
+    secret: "authlab-session-secret",
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      secure: false,
+      maxAge: 1000 * 60 * 30, // 30 minutes
+    },
+  })
+);
+
 app.get("/", (req, res) => {
-    res.json({
-        message: "API Security Demo Project",
-    });
+  res.json({ message: "Welcome to AuthLab API" });
+});
+
+app.get("/db-test", (req, res) => {
+  const result = db.prepare("SELECT 1 AS connected").get();
+  res.json({ database: "connected", result });
 });
 
 app.use("/api/auth", authRoutes);
 
-
-
-
-app.get("/db-test", (req, res) => {
-    const result = db.prepare("SELECT 1 AS connected").get();
-
-    res.json({
-    database: "connected",
-    result,
+app.get("/api/profile", requireAuth, (req, res) => {
+  res.json({
+    message: "You are authenticated!",
+    userId: req.session.userId,
+    role: req.session.role,
   });
 });
 
-
-
-
-
-
-
-
-
-// Start server
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
