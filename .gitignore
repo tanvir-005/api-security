@@ -1,1 +1,24 @@
+
+# Dependencies
 node_modules/
+
+# Build output
+dist/
+
+# Environment variables
+.env
+.env.*
+
+# SQLite database
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store

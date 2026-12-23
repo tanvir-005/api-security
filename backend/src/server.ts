@@ -1,6 +1,8 @@
 import express from "express";
 import cors from "cors";
 import db from "./database/db.js";
+import authRoutes from "./routes/auth.routes.js";
+
 
 const app = express();
 const PORT = 3000;
@@ -11,17 +13,20 @@ app.use(express.json());
 
 // Test route
 app.get("/", (req, res) => {
-  res.json({
-    message: "API Security Demo Project",
-  });
+    res.json({
+        message: "API Security Demo Project",
+    });
 });
+
+app.use("/api/auth", authRoutes);
+
 
 
 
 app.get("/db-test", (req, res) => {
-  const result = db.prepare("SELECT 1 AS connected").get();
+    const result = db.prepare("SELECT 1 AS connected").get();
 
-  res.json({
+    res.json({
     database: "connected",
     result,
   });
