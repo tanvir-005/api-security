@@ -1,4 +1,3 @@
-
 import { Request, Response } from "express";
 import bcrypt from "bcrypt";
 import db from "../database/db.js";
@@ -112,3 +111,19 @@ export const login = async (req: Request, res: Response) => {
   }
 };
 
+
+export const logout = (req: Request, res: Response) => {
+  req.session.destroy((error) => {
+    if (error) {
+      return res.status(500).json({
+        message: "Could not log out",
+      });
+    }
+
+    res.clearCookie("connect.sid");
+
+    return res.status(200).json({
+      message: "Logout successful",
+    });
+  });
+};
