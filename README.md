@@ -14,23 +14,40 @@ The purpose of this project is to understand common web authentication and secur
 - bcrypt
 - JWT
 
+
 ## Features
 
-### Implemented
-
+### Authentication
 - [x] User registration
 - [x] Password hashing with bcrypt
 - [x] User login
 - [x] Password verification with bcrypt
-- [ ] Session-based authentication
-- [ ] JWT authentication
-- [ ] Access and refresh tokens
+- [x] Session-based authentication
+- [x] Session creation after login
+- [x] Protected routes using session middleware
+- [x] Session destruction on logout
+- [x] JWT authentication
+- [x] Access and refresh tokens
 - [ ] Token expiration, rotation, and revocation
+
+### Authorization
 - [ ] Role-Based Access Control (RBAC)
-- [ ] Rate limiting
+
+### API Security
+- [ ] Rate limiting and throttling
 - [ ] HTTP security headers
 - [ ] CORS configuration
-- [ ] OAuth 2.0 and OpenID Connect
+
+### Browser Security
+- [ ] HttpOnly cookies
+- [ ] localStorage
+- [ ] sessionStorage
+- [ ] Comparison of browser storage mechanisms
+
+### Third-Party Authentication
+- [ ] OAuth 2.0
+- [ ] OpenID Connect (OIDC)
+- [ ] Google authentication
 
 ## Project Structure
 

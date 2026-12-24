@@ -3,13 +3,17 @@ import cors from "cors";
 import session from "express-session";
 import authRoutes from "./routes/auth.routes.js";
 import db from "./database/db.js";
+import "dotenv/config";
 import { requireAuth } from "./middleware/auth.middleware.js";
+import { requireJWT } from "./middleware/jwt.middleware.js";
+import cookieParser from "cookie-parser";
 
 const app = express();
 const PORT = 3000;
 
 app.use(cors());
 app.use(express.json());
+app.use(cookieParser());
 
 // Session configuration
 app.use(
@@ -41,6 +45,14 @@ app.get("/api/profile", requireAuth, (req, res) => {
     message: "You are authenticated!",
     userId: req.session.userId,
     role: req.session.role,
+  });
+});
+
+app.get("/api/jwt-profile", requireJWT, (req, res) => {
+  res.json({
+    message: "JWT authentication successful",
+    userId: res.locals.user.userId,
+    role: res.locals.user.role,
   });
 });
 
